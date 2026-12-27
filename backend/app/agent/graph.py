@@ -101,6 +101,16 @@ def _match_name(text: str | None, name: str) -> bool:
         token in name_tokens for token in query_tokens
     )
 
+def _ref_matches(text: str | None, name: str) -> bool:
+    """Dish-reference match at resolve() sites: either token set subset of the other -
+    short refs ("paneer biryani" -> "Paneer Biryani (Regular)") and pasted card lines
+    ("Rasmalai (Large) Rs 124 ... add to cart" -> that dish)."""
+    qt = set(tokenize(text)); nt = set(tokenize(name))
+    if not qt or not nt:
+        return False
+    return all(x in nt for x in qt) or all(x in qt for x in nt)
+
+
 
 def _flatten(search: dict[str, Any]) -> list[dict[str, Any]]:
     output: list[dict[str, Any]] = []
@@ -541,7 +551,7 @@ def build_graph(ctx: Ctx):
         local = [
             dish
             for dish in retrieved
-            if _match_name(ref.text, dish["name"])
+            if _ref_matches(ref.text, dish["name"])
         ]
 
         if len({dish["id"] for dish in local}) == 1:
@@ -550,7 +560,7 @@ def build_graph(ctx: Ctx):
         cart_matches = [
             item
             for item in cart_items
-            if _match_name(ref.text, item["name"])
+            if _ref_matches(ref.text, item["name"])
         ]
 
         if len(cart_matches) == 1:
@@ -581,7 +591,7 @@ def build_graph(ctx: Ctx):
         exact = [
             dish
             for dish in candidates
-            if _match_name(ref.text, dish["name"])
+            if _ref_matches(ref.text, dish["name"])
         ]
 
         if len({dish["id"] for dish in exact}) == 1:

@@ -1,0 +1,14 @@
+[allowlist]
+description = "vendored deps, public dataset, generated artifacts"
+paths = [
+  '(?i)(^|[/\\])\.venv/',
+  'node_modules/',
+  '^dataset/',
+  '^frontend/(dist|node_modules)/',
+  '^backend/evals/results/',
+  '(?i)\.pyc$'
+]
+regexes = [
+  '(?i)TEST_JWT_SECRET',
+  '(?i)0123456789abcdef'
+]

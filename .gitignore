@@ -1,0 +1,19 @@
+# secrets and local state - never commit
+.env
+.env.*
+!.env.example
+!backend/.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+backend/evals/results/*.local.json
+*.log
+.DS_Store
+backend/evals/results/

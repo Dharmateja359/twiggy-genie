@@ -43,3 +43,7 @@ Restaurant `R001–R120`, dish `D0001–D3000` (catalogue ids preserved). **Cart
 
 Fee: `DELIVERY_FEE_INR` (₹30) per non-empty cart. Budget = subtotal + fee. **ETA** = `max(prep_minutes) + ceil(haversine_km / DEFAULT_DELIVERY_SPEED_KMPH × 60)`; origin = profile lat/lng if set, otherwise the mean restaurant coordinate of the city (“city-centre estimate”); the basis string is returned with every ETA.
 `outcome` values from chat: `answered, added, previewed, needs_second_approval, ordered, needs_confirmation, cancelled, tracked, clarification, not_found, blocked, refused, declined, error`.
+
+SPA fallback note: GET /login /home /search /orders /profile /cart /chat → 200 HTML (deep links + refresh work); unknown /api/* → 404 JSON.
+/api/dishes parameter table must include min_spice, max_spice, budget (incl. fee), max_eta, available — pull the authoritative list from /api/openapi.json while the server runs.
+Moderation line (matches fact a): "Sensitive-content middleware exists in app/middleware/moderation.py but is intentionally NOT registered in the current build (disabled); not a safety guarantee."

@@ -7,7 +7,7 @@
 
 | Tool | Arguments (required in **bold**) | Notes |
 |---|---|---|
-| `search_restaurants` | `query?, city?, cuisine?, budget?, max_eta_minutes?, diet?, allergens?, limit?` | Filters only *tighten* the saved profile |
+| `search_restaurants` | `query?, city?, cuisine?, budget?, max_eta_minutes?, max_spice?, diet?, allergens?, limit?` | Filters only *tighten* the saved profile |
 | `get_menu` | **`restaurant_id`** | Guardrail-filtered menu |
 | `add_to_cart` | **`dish_id`**, `quantity=1`, `mode="add"|"set"|"remove"` | Updates/removals use `mode` |
 | `view_cart` | – | server-priced |
@@ -45,3 +45,5 @@ async def main():
 asyncio.run(main())
 ```
 The automated equivalent (initialize, tools/list, tools/call, isolation, auth failures) is `backend/tests/test_mcp.py`.
+
+Verified with the real fastmcp SDK client in tests/test_mcp.py; live MCP Inspector check on the deployed /mcp: [DONE / PENDING]

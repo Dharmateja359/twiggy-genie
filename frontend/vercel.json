@@ -2,9 +2,9 @@
   "buildCommand": "npm ci && npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://BACKEND.onrender.com/api/$1" },
-    { "source": "/mcp",     "destination": "https://BACKEND.onrender.com/mcp" },
-    { "source": "/mcp/(.*)","destination": "https://BACKEND.onrender.com/mcp/$1" },
+    { "source": "/api/(.*)", "destination": "https://twiggy-genie-oau7.onrender.com/api/$1" },
+    { "source": "/mcp",     "destination": "https://twiggy-genie-oau7.onrender.com/mcp" },
+    { "source": "/mcp/(.*)","destination": "https://twiggy-genie-oau7.onrender.com/mcp/$1" },
     { "source": "/(.*)",    "destination": "/index.html" }
   ]
 }

@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+﻿import { FormEvent, useEffect, useMemo, useState } from "react";
 import Chat from "./Chat";
 import { Icon, Logo } from "./icons";
 import { api, clearToken, getToken, inr, setToken } from "./api";
@@ -536,6 +536,14 @@ function Home({
           <p className="mt-3 text-sm text-orange-50">
             Search dishes, ask Genie, add to cart and track your order.
           </p>
+          <button
+            type="button"
+            onClick={() => navigate("/orders")}
+            className="mt-5 mr-3 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-orange-600 shadow"
+          >
+            <Icon name="orders" size={18} />
+            My orders
+          </button>
           <button
             type="button"
             onClick={onChat}

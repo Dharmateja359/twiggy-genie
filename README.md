@@ -97,3 +97,14 @@ Generated in an agentic AI session, then executed/reviewed by the author on Wind
 1. **Why the confirmation id lives in code:** a model can *claim* approval. `preview_order` mints a random, single-use id bound to user + cart id/version + profile version + exact quote hash; `place_order` re-locks the rows, re-validates everything, and consumes it atomically (`UPDATE … WHERE consumed_at IS NULL`, rowcount must be 1). Forged/replayed/expired/stale ids fail.
 2. **Ask vs act:** Gemini proposes a typed `Plan`; trusted code validates it. Ambiguity / multi-match / missing info → one clarifying question. "Order X" with a clear, dish-matching result → add → quote → wait; explicit `yes, place order` is the only approval path and runs as `mode: trusted` with zero model calls.
 3. **One eval failure and the fix:** an early run quoted *Chicken Kathi Roll* for "chicken biryani" via a restaurant-name-only match. We added a relevance guard — auto-order/quote only on dish-name matches, never on restaurant-name-only or partial matches — re-ran, and manually verified every order line in the final 40/40 run.
+
+-  Repo is public and created after the brief unlocked
+      https://github.com/Dharmateja359/twiggy-genie — created_at 2026-12-27T08:45:58Z (after 21 Dec 12:00), visibility public
+-  No secrets in the repo or its history
+      gitleaks v8.30.1: working tree 0 findings, full history 0 findings (5 commits), config .gitleaks.toml
+-  Live link works in an incognito window
+      https://twiggy-genie-web-teal.vercel.app — /api/health status ok (120 restaurants / 3,000 dishes),
+      guest → order → orders timeline verified incognito; MCP at /mcp returns 401 without token and
+      lists the 8 tools with a fresh eval token; voice input/replies work on HTTPS
+-  README.md / ARCHITECTURE.md — reviewed against the final repo
+-  Required endpoints and tool names kept exactly (asserted by tests/test_mcp.py + /api/openapi.json)
